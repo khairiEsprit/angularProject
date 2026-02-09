@@ -1,0 +1,173 @@
+/* src/app/list-suggestion/list-suggestion.component.css */
+
+/* General container */
+:host {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #2d3748;
+}
+
+/* Headings */
+h2 {
+  color: #1a365d;
+  margin: 2rem 0 1.25rem;
+  font-weight: 700;
+  font-size: 1.75rem;
+  border-bottom: 3px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+/* Search section */
+.search-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.search-filters input {
+  flex: 1 1 260px;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  background: #f7fafc;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.search-filters input:focus {
+  border-color: #5a67d8;
+  box-shadow: 0 0 0 3px rgba(90, 103, 216, 0.2);
+  background: white;
+  outline: none;
+}
+
+.search-filters input::placeholder {
+  color: #a0aec0;
+}
+
+/* Suggestion cards */
+.suggestion-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+  border: 1px solid #edf2f7;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: #c3dafe;
+}
+
+.suggestion-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+  color: #1a202c;
+  line-height: 1.4;
+}
+
+.suggestion-card p {
+  margin: 0.5rem 0;
+  color: #4a5568;
+  line-height: 1.6;
+}
+
+.suggestion-card p:nth-of-type(3),
+.suggestion-card p:nth-of-type(4),
+.suggestion-card p:nth-of-type(5) {
+  font-weight: 500;
+  color: #2d3748;
+}
+
+/* Status colors (add these classes in HTML if needed) */
+.status-acceptee { color: #38a169; }
+.status-refusee  { color: #e53e3e; }
+.status-en_attente { color: #d69e2e; }
+
+/* Buttons area – target the div that contains them */
+.suggestion-card > div:last-child {   /* assumes buttons are in the last div inside card */
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 9999px;   /* fully rounded pills */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+button:nth-child(1) {   /* Like button */
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+button:nth-child(1):hover {
+  background: linear-gradient(135deg, #5a67d8, #6b46c1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(90, 103, 216, 0.3);
+}
+
+button:nth-child(2) {   /* Favoris button */
+  background: linear-gradient(135deg, #f56565, #ed64a6);
+  color: white;
+}
+
+button:nth-child(2):hover {
+  background: linear-gradient(135deg, #e53e3e, #d53f8c);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(229, 62, 62, 0.3);
+}
+
+/* Favorites list */
+ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+ul li {
+  background: #f7fafc;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border-left: 5px solid #805ad5;
+  font-size: 1.05rem;
+  color: #2d3748;
+  transition: all 0.2s ease;
+}
+
+ul li:hover {
+  background: #edf2f7;
+  transform: translateX(8px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-filters {
+    flex-direction: column;
+  }
+
+  .suggestion-card {
+    padding: 1.25rem;
+  }
+
+  button {
+    flex: 1;
+  }
+}

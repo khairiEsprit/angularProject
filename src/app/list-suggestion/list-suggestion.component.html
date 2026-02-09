@@ -1,0 +1,43 @@
+<div>
+  <h2>Liste des suggestions</h2>
+  
+  <!-- Search filters -->
+  <div class="search-filters" style="margin-bottom: 20px;">
+    <input 
+      #titleInput
+      (input)="updateSearch(titleInput.value, categoryInput.value)"
+      placeholder="Rechercher par titre..." 
+      style="margin-right: 10px; padding: 8px;">
+    <input 
+      #categoryInput
+      (input)="updateSearch(titleInput.value, categoryInput.value)"
+      placeholder="Rechercher par catégorie..." 
+      style="padding: 8px;">
+  </div>
+  
+  <div *ngFor="let suggestion of filteredSuggestions">
+    <div class="suggestion-card">
+      <h3>{{ suggestion.title }}</h3> <!-- Interpolation -->
+      <p>{{ suggestion.description }}</p>
+      <p>Catégorie: {{ suggestion.category }}</p>
+      <p>Date: {{ suggestion.date | date }}</p> <!-- Pipe for date formatting -->
+      <p>Statut: {{ suggestion.status }}</p>
+      <p>Likes: {{ suggestion.nbLikes }}</p>
+      <!-- Buttons will be added in Step 7 -->
+    </div>
+
+    <div *ngIf="suggestion.status !== 'refusee'">
+  <button (click)="like(suggestion)">Like</button> <!-- Event binding -->
+  <button (click)="addToFavorites(suggestion)">Ajouter aux favoris</button>
+</div>
+  </div>
+
+
+
+  
+</div>
+
+  <h2>Favorites</h2>
+<ul>
+  <li *ngFor="let fav of favorites">{{ fav.title }}</li>
+</ul>
